@@ -81,7 +81,7 @@ function weatherText(code) {
  if (code >= 95) return 'Thunderstorms'; return 'Weather conditions';
 }
 function weatherSymbol(code) { return code === 0 ? '☀' : code <= 2 ? '⛅' : code <= 48 ? '☁' : [71,73,75,77,85,86].includes(code) ? '❄' : code >= 95 ? 'ϟ' : '☂'; }
-function updatePlace() { $('#location-name').textContent = `${place.name}, ${place.country_code || ''}`; $('#weather-place').textContent = place.name; $('#today-date').textContent = new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:place.timezone || 'UTC'}).format(new Date()).toUpperCase(); }
+function updatePlace() { $('#location-name').textContent = `${place.name}, ${place.country_code || ''}`; $('#weather-place').textContent = place.name; $('#today-date').textContent = new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:place.timezone || 'UTC'}).format(new Date()); }
 async function loadWeather(force = false) {
  const sequence = ++locationSequence; updatePlace();
  $('#weather-content').innerHTML = '<div class="loading light">Looking at the skies…</div>';
