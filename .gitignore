@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+.openai/
+.env*
+*.log
+.DS_Store
+atlas-backup-*.json
+*.pem
+*.key
