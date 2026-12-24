@@ -1,6 +1,6 @@
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
-import {resolve,extname} from 'node:path';
+import {resolve,extname,sep} from 'node:path';
 import {GET} from '../api/data.js';
 
 const root=resolve('dist');
@@ -15,7 +15,7 @@ http.createServer(async(req,res)=>{
       const result=await GET(new Request(url));res.writeHead(result.status,Object.fromEntries(result.headers));return res.end(await result.text());
     }
     const file=resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
-    if(!file.startsWith(root+'/')){res.writeHead(403);return res.end('Forbidden');}
+    if(!file.startsWith(root+sep)){res.writeHead(403);return res.end('Forbidden');}
     const data=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(data);
   } catch {res.writeHead(404);res.end('Not found');}
 }).listen(port,process.env.HOST||'127.0.0.1',()=>console.log(`Atlas listening on port ${port}`));

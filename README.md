@@ -88,7 +88,7 @@ Never commit private credentials, browser backups, server logs, deployment setti
 
 ## Validation
 
-`npm run build` checks the JavaScript entry points; `npm test` exercises upstream allowlisting, parameter encoding, input validation, mocked upstream responses and backup validation. Live provider availability is not guaranteed.
+`npm run build` checks the JavaScript entry points; `npm test` exercises upstream allowlisting, parameter encoding, input validation, mocked upstream responses, backup validation and the local server. Live provider availability is not guaranteed.
 
 ## License and credits
 
